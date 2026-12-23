@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22",
-  "marketStatus": "open",
+  "date": "2026-12-23",
+  "marketStatus": "premarket",
   "premarketHighlights": [
     "Futures trading slightly higher ahead of economic data releases",
     "European markets mixed as investors await Fed minutes",
@@ -50,5 +50,5 @@
       "source": "FT"
     }
   ],
-  "generatedAt": "2026-12-22T18:10:18Z"
+  "generatedAt": "2026-12-23T01:30:36Z"
 }
