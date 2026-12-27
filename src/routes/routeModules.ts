@@ -1,4 +1,5 @@
 export const routeModules = {
+  commercial: () => import('../pages/Commercial'),
   about: () => import('../pages/About'), projects: () => import('../pages/Projects'), project: () => import('../pages/ProjectDetail'),
   foreman: () => import('../pages/Foreman'), fastSoftware: () => import('../pages/FastSoftware'), purchasingAgent: () => import('../pages/PurchasingAgentDemo'),
   updates: () => import('../pages/Updates'), support: () => import('../pages/Support'), privacy: () => import('../pages/Privacy'), terms: () => import('../pages/Terms'), security: () => import('../pages/Security'),

@@ -8,7 +8,7 @@ import NotFound from './pages/NotFound'
 import { routeModules } from './routes/routeModules'
 const pages = Object.fromEntries(Object.entries(routeModules).map(([key, loader]) => [key, lazy(loader)])) as Record<keyof typeof routeModules, React.LazyExoticComponent<React.ComponentType>>
 function AppRoutes() { const P = pages; const location = useLocation(); return <Suspense key={`${location.pathname}${location.search}`} fallback={<RouteLoading />}><Routes location={location}><Route path="/" element={<Layout />}>
-  <Route index element={<Home />} /><Route path="about" element={<P.about />} /><Route path="projects" element={<P.projects />} /><Route path="projects/:slug" element={<P.project />} />
+  <Route index element={<Home />} /><Route path="commercial" element={<P.commercial />} /><Route path="about" element={<P.about />} /><Route path="projects" element={<P.projects />} /><Route path="projects/:slug" element={<P.project />} />
   <Route path="foreman" element={<P.foreman />} /><Route path="fastsoftware" element={<P.fastSoftware />} /><Route path="fastsoftware/purchasing-agent" element={<P.purchasingAgent />} /><Route path="updates" element={<P.updates />} /><Route path="support" element={<P.support />} />
   <Route path="privacy" element={<P.privacy />} /><Route path="terms" element={<P.terms />} /><Route path="security" element={<P.security />} /><Route path="compute-infrastructure" element={<P.compute />} />
   <Route path="robotics" element={<P.robotics />} />

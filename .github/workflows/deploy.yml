@@ -36,6 +36,8 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Commercial enquiry contract
+        run: node --import ./scripts/register-typescript-loader.mjs scripts/test-commercial.mjs
       - name: Internal links
         run: npm run audit:links
       - name: Media

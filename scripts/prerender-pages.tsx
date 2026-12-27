@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import Header from '../src/components/Header'
 import Footer from '../src/components/Footer'
 import Home from '../src/pages/Home'
+import Commercial from '../src/pages/Commercial'
 import Atlas from '../src/pages/InfrastructureEurope'
 import Robotics from '../src/pages/Robotics'
 import Orbital from '../src/pages/Orbital'
@@ -12,7 +13,7 @@ import FastSoftware from '../src/pages/FastSoftware'
 import About from '../src/pages/About'
 import Support from '../src/pages/Support'
 
-const pages = { '/': Home, '/atlas': Atlas, '/robotics': Robotics, '/orbital': Orbital, '/display': Display, '/display/invest': DisplayInvest, '/fastsoftware': FastSoftware, '/about': About, '/support': Support }
+const pages = { '/': Home, '/commercial': Commercial, '/atlas': Atlas, '/robotics': Robotics, '/orbital': Orbital, '/display': Display, '/display/invest': DisplayInvest, '/fastsoftware': FastSoftware, '/about': About, '/support': Support }
 
 /** Render the actual division components so public copy cannot drift from crawler HTML. */
 export function renderCompanyPage(route: string) {
