@@ -59,6 +59,47 @@ jobs:
       - name: Runtime SEO smoke test
         run: npm run audit:seo-runtime
 
+      - name: Browser enquiry smoke test (desktop and mobile)
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright'
+          import { spawn } from 'node:child_process'
+          import assert from 'node:assert/strict'
+          const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {stdio:'ignore'})
+          const origin = 'http://127.0.0.1:4173'
+          let browser
+          try {
+            for(let i=0;i<30;i++){try{if((await fetch(origin)).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
+            browser = await chromium.launch()
+            for(const width of [390,1440]){
+              const page = await browser.newPage({viewport:{width,height:900}})
+              const errors = []
+              page.on('pageerror', e=>errors.push(String(e)))
+              await page.goto(origin)
+              await page.getByRole('heading',{name:'International sourcing for real industrial needs.'}).waitFor()
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+              await page.getByRole('link',{name:'Request a quotation',exact:true}).first().click()
+              await page.getByRole('heading',{name:'Technology for real industrial demand.'}).waitFor()
+              await page.getByLabel('Commercial area').selectOption('compute')
+              await page.getByLabel('Your name').fill('Synthetic Test')
+              await page.getByLabel('Organisation').fill('Synthetic Organisation')
+              await page.getByLabel('Destination or target market').fill('Europe')
+              await page.getByLabel('Requirement or capability').fill('Synthetic GPU enquiry for browser validation only.')
+              await page.getByRole('button',{name:'Prepare email draft'}).click()
+              await page.getByText('Your email draft is ready. Nothing has been sent.').waitFor()
+              const url = new URL(await page.getByRole('link',{name:'Open email app'}).getAttribute('href'))
+              assert.equal(url.pathname,'alex@albedo-industries.com')
+              assert.equal(url.searchParams.get('subject'),'[Albedo Website RFQ] AI & GPU infrastructure')
+              assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+              assert.deepEqual(errors,[])
+              console.log(width+'px: enquiry draft and layout passed; no email sent')
+              await page.close()
+            }
+          } finally { if(browser) await browser.close(); server.kill('SIGTERM') }
+          JS
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
