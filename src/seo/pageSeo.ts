@@ -6,7 +6,8 @@ const socialImages:Record<string,string>={
 }
 const image=(name:string)=>`${SITE_URL}/${socialImages[name]}`
 const pages: Record<string, SeoPage> = {
-  '/': { title: 'Albedo Industries — Infrastructure & Emerging Technologies', description: 'Developing data center opportunities through Project Atlas, alongside autonomous construction, resilient computing, physical interfaces and practical software.', image:image('albedo-industries') },
+  '/': { title: 'Albedo Industries — Commercial Solutions & Infrastructure', description: 'International technology sourcing, GPU infrastructure, industrial equipment, software and commercial partnerships alongside Project Atlas and emerging technologies.', image:image('albedo-industries') },
+  '/commercial': { title: 'Commercial Solutions & RFQ | Albedo Industries', description: 'Request a quotation for AI compute, industrial equipment, international procurement, software or commercial representation. Offers subject to verification.' },
   '/atlas': { title: 'Project Atlas — Data Center Opportunity Development', description: 'Project Atlas identifies, evaluates and advances potential data center development opportunities through evidence-led technical and commercial validation.', image:image('project-atlas') },
   '/atlas/foundation': { title: 'Atlas Foundation — Regional Development Through Infrastructure', description: 'Atlas Foundation works alongside Atlas infrastructure projects to build local skills, employment pathways, supplier capacity and long-term regional opportunity.', image:image('project-atlas') },
   '/atlas/foundation/programme': { title: 'Regional Development Programme | Atlas Foundation', description: 'A proposed Atlas Foundation framework for regional skills, local employment, supplier development and wider economic activity before, during and after an Atlas infrastructure project.', image:image('project-atlas') },
